@@ -1,0 +1,54 @@
+# Python virtual environments
+.venv/
+venv/
+env/
+
+# Python bytecode and caches
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Jupyter Notebook checkpoints
+.ipynb_checkpoints/
+
+# Environment variables and secrets (NEVER commit .env)
+.env
+.env.local
+
+# Data files (tracked by DVC, not Git)
+data/raw/*
+data/processed/*
+data/reference/*
+data/monitoring/*
+!data/raw/.gitkeep
+!data/processed/.gitkeep
+!data/reference/.gitkeep
+!data/monitoring/.gitkeep
+!**/*.dvc
+
+# Local MLflow tracking and artifacts
+mlruns/
+mlartifacts/
+mlflow.db
+
+# Trained model binaries (managed via MLflow Registry / DVC)
+models/*.joblib
+models/*.pkl
+
+# Generated HTML/JSON reports
+reports/*.html
+reports/*.json
+reports/figures/
+
+# Local analysis and training execution logs
+**/*-log.txt
+**/*-logs.txt
+
+# OS and IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

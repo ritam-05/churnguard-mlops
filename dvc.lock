@@ -1,0 +1,39 @@
+schema: '2.0'
+stages:
+  ingest:
+    cmd: python -m src.ingestion.ingestion
+    deps:
+    - path: data/raw/telco_customer_churn.csv
+      hash: md5
+      md5: 0f9de68e012bd3aed5fa7cdc9fc421af
+      size: 977501
+    - path: src/ingestion/ingestion.py
+      hash: md5
+      md5: efaf3c0b3dcec7c0ab9a8003cdd79bf9
+      size: 5130
+    - path: src/ingestion/schema.py
+      hash: md5
+      md5: 2b79916825ee44daaa00ffa816dba764
+      size: 3156
+    params:
+      params.yaml:
+        data.random_state: 42
+        data.raw_path: data/raw/telco_customer_churn.csv
+        data.reference_path: data/reference/reference_data.csv
+        data.target_column: Churn
+        data.test_path: data/processed/test.csv
+        data.test_size: 0.2
+        data.train_path: data/processed/train.csv
+    outs:
+    - path: data/processed/test.csv
+      hash: md5
+      md5: 7ffb4bac1526ce51278aa89018fedea3
+      size: 194449
+    - path: data/processed/train.csv
+      hash: md5
+      md5: eb233298558b7735fff253b9d2f59576
+      size: 775855
+    - path: data/reference/reference_data.csv
+      hash: md5
+      md5: eb233298558b7735fff253b9d2f59576
+      size: 775855

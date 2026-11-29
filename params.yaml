@@ -1,0 +1,36 @@
+data:
+  raw_path: data/raw/telco_customer_churn.csv
+  processed_dir: data/processed
+  train_path: data/processed/train.csv
+  test_path: data/processed/test.csv
+  reference_path: data/reference/reference_data.csv
+  target_column: Churn
+  id_column: customerID
+  test_size: 0.2
+  random_state: 42
+
+features:
+  cv_folds: 5
+  corr_threshold: 0.85
+  rfe_n_features: 20
+  tree_importance_threshold: median
+
+experiments:
+  cv_folds: 5
+  feature_sets:
+    - full
+    - correlation
+    - rfe
+    - tree_importance
+  models:
+    - decision_tree
+    - random_forest
+    - svm
+
+tuning:
+  model_name: random_forest
+  feature_set: correlation
+  cv_folds: 5
+  n_iter: 25
+  scoring: roc_auc
+  candidate_model_path: models/candidate_pipeline.joblib
