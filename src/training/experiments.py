@@ -192,7 +192,7 @@ def run_experiments(params_path: Path = Path("params.yaml")) -> List[Dict]:
 
     logger.info("Saved experiment comparison -> %s", report_path)
 
-    print("\n=== PHASE 5 EXPERIMENT RESULTS (5-FOLD STRATIFIED CV, SORTED BY ROC-AUC) ===")
+    print("\n=== EXPERIMENT RESULTS (5-FOLD STRATIFIED CV, SORTED BY ROC-AUC) ===")
     summary_df = pd.DataFrame(results_sorted)[
         [
             "run_name",

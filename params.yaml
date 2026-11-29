@@ -34,3 +34,16 @@ tuning:
   n_iter: 25
   scoring: roc_auc
   candidate_model_path: models/candidate_pipeline.joblib
+
+registry:
+  registered_model_name: churnguard-model
+  production_alias: production
+  previous_alias: previous_production
+  production_model_path: models/production_pipeline.joblib
+  production_metadata_path: models/production_metadata.json
+  thresholds:
+    min_recall: 0.70
+    min_precision: 0.48
+    min_f1: 0.58
+    min_roc_auc: 0.80
+    min_roc_auc_improvement: 0.0

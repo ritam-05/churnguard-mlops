@@ -49,7 +49,7 @@ def evaluate_predictions(y_true: pd.Series, y_pred: np.ndarray, y_proba: np.ndar
 
 
 def load_baseline_metrics(run_name: str) -> dict:
-    """Load the Phase 5 baseline metrics for the given run_name if available."""
+    """Load the baseline metrics for the given run_name if available."""
     exp_path = Path("reports/experiment_comparison.json")
     if not exp_path.exists():
         return {}
@@ -171,7 +171,7 @@ def run_tuning(params_path: Path = Path("params.yaml")) -> dict:
     holdout_metrics = evaluate_predictions(y_test, y_test_pred, y_test_proba)
     holdout_metrics_prefixed = {f"test_{k}": v for k, v in holdout_metrics.items()}
 
-    # Save candidate pipeline locally for Phase 7 validation
+    # Save candidate pipeline locally for validation
     candidate_path = Path(tune_cfg["candidate_model_path"])
     candidate_path.parent.mkdir(parents=True, exist_ok=True)
     joblib.dump(best_pipeline, candidate_path)
@@ -230,7 +230,7 @@ def run_tuning(params_path: Path = Path("params.yaml")) -> dict:
     logger.info("Saved candidate model -> %s", candidate_path)
     logger.info("Saved tuning report   -> %s", report_path)
 
-    print("\n=== PHASE 6 HYPERPARAMETER TUNING REPORT ===")
+    print("\n=== HYPERPARAMETER TUNING REPORT ===")
     print(f"MLflow Run ID   : {report['mlflow_run_id']}")
     print(f"Tuning Time (s) : {tuning_time_sec}")
     print(f"Best Params     : {best_params}\n")
