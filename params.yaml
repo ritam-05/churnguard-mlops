@@ -47,3 +47,10 @@ registry:
     min_f1: 0.58
     min_roc_auc: 0.80
     min_roc_auc_improvement: 0.0
+
+retraining:
+  max_data_drift_share: 0.30
+  max_prediction_drift_score: 0.20
+  min_labeled_samples: 50
+  min_real_roc_auc: 0.78
+  min_real_f1: 0.55
