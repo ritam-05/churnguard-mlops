@@ -113,6 +113,10 @@ def test_inference_schema_without_target(sample_raw_df: pd.DataFrame) -> None:
     assert len(validated) == 2
 
 
+@pytest.mark.skipif(
+    not (Path("data/processed/train.csv").exists() and Path("data/processed/test.csv").exists()),
+    reason="Processed train/test splits are DVC-tracked and not present in this environment.",
+)
 def test_train_test_splits_have_no_leakage_and_preserve_ratio() -> None:
     """Saved train/test splits must have zero overlapping customerIDs and matching churn rates."""
     train_path = Path("data/processed/train.csv")
